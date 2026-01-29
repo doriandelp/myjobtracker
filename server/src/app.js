@@ -1,12 +1,12 @@
 const express = require("express");
+const healthRoutes = require("./routes/health.routes");
+const dbTestRoutes = require("./routes/dbTest.routes");
 
 const app = express();
 
-// Middleware JSON
 app.use(express.json());
 
-// Routes
-const healthRoutes = require("./routes/health.routes");
 app.use("/", healthRoutes);
+app.use("/", dbTestRoutes);
 
 module.exports = app;
